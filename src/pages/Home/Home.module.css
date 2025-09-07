@@ -1,0 +1,114 @@
+.home {
+  height: 70vh;
+  width: 400px;
+  max-width: 25rem;
+  border-radius: 6px;
+  background-color: #f1e1fc;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72vh;
+}
+.error {
+  text-align: left;
+  color: #3f3f3f;
+}
+
+.inputLabel {
+  text-align: left;
+}
+
+.textInput {
+  width: 100%;
+  height: 20px;
+  font-size: 16px;
+}
+
+.auth h1 {
+  text-align: center;
+  color: black;
+  margin-block-start: 0;
+  margin-block-end: 0.2em;
+}
+
+.actions {
+  margin-top: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.actions button {
+  cursor: pointer;
+  font: inherit;
+  color: white;
+  background-color: #3f3f3f;
+  border: 1px solid #3f3f3f;
+  border-radius: 4px;
+  padding: 0.5rem 2.5rem;
+}
+
+.actions button:disabled {
+  cursor: pointer;
+  font: inherit;
+  color: #545252;
+  background-color: #383838;
+  border: 1px solid #383838;
+  border-radius: 4px;
+  padding: 0.5rem 2.5rem;
+}
+
+.actions button:hover {
+  background-color: #383838;
+  border-color: #383838;
+}
+
+.actions .toggle {
+  margin-top: 1rem;
+  background-color: transparent;
+  color: #383838;
+  border: none;
+  padding: 0.15rem 1.5rem;
+}
+
+.actions .toggle:hover {
+  background-color: transparent;
+  color: #3f3f3f;
+}
+
+.control {
+  margin-bottom: 10px;
+}
+
+.term {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.term select {
+  padding: 2px;
+}
+
+.control label {
+  color: black;
+  font-weight: bold;
+  margin-right: 2px;
+}
+
+.control input,
+.control select {
+  margin-right: 10px; /* Adjust the value as needed */
+}
+
+.searchContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}

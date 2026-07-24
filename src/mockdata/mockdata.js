@@ -13,40 +13,67 @@ export function getRegisteredUsers() {
 }
 
 export const MOCK_STUDENTS = [
-  { id: '1', name: 'Aarav Sharma', grade: 1, section: 'A' },
-  { id: '2', name: 'Abhishek Zen', grade: 1, section: 'A' },
-  { id: '3', name: 'Abhay', grade: 1, section: 'A' },
-  { id: '4', name: 'Kishore Kumar', grade: 1, section: 'A' },
-  { id: '5', name: 'Sarnitha', grade: 1, section: 'A' },
-  { id: '6', name: 'Ishana', grade: 1, section: 'A' },
-  { id: '1001', name: 'Ishana', grade: 1, section: 'A' },
-  { id: '7', name: 'Ishita Reddy', grade: 1, section: 'B' },
-  { id: '8', name: 'Ishanvi', grade: 1, section: 'B' },
-  { id: '9', name: 'Rohan Verma', grade: 1, section: 'C' },
+  { id: '1', name: 'Aarav Sharma', grade: 'Grade I', section: 'A' },
+  { id: '2', name: 'Abhishek Zen', grade: 'Grade I', section: 'A' },
+  {
+    id: '3',
+    name: 'Abhay',
+    grade: 'Grade I',
+    section: 'A',
+    term1: {
+      term: 1,
+      curriculumList: [
+        {
+          curriculum: 'Swimming',
+          strength: 'Good speed',
+          areaOfImprovement: 'To improve technique',
+          skillList: [
+            { skill: 'Water Confidence', rating: 'Good' },
+            { skill: 'Backstroke', rating: 'NT' },
+          ],
+        },
+      ],
+    },
+  },
+  { id: '4', name: 'Kishore Kumar', grade: 'Grade I', section: 'A' },
+  { id: '5', name: 'Sarnitha', grade: 'Grade I', section: 'A' },
+  { id: '6', name: 'Ishana', grade: 'Grade I', section: 'A' },
+  { id: '1001', name: 'Ishana', grade: 'Grade I', section: 'A' },
+  { id: '7', name: 'Ishita Reddy', grade: 'Grade I', section: 'B' },
+  { id: '8', name: 'Ishanvi', grade: 'Grade I', section: 'B' },
+  { id: '9', name: 'Rohan Verma', grade: 'Grade I', section: 'C' },
 
-  { id: '10', name: 'Meera Nair', grade: 2, section: 'A' },
-  { id: '11', name: 'Arjun Patel', grade: 2, section: 'B' },
+  { id: '10', name: 'Meera Nair', grade: 'Grade II', section: 'A' },
+  { id: '11', name: 'Arjun Patel', grade: 'Grade II', section: 'B' },
 
-  { id: '12', name: 'Kavya Singh', grade: 3, section: 'A' },
-  { id: '13', name: 'Devansh Gupta', grade: 3, section: 'B' },
-  { id: '14', name: 'Priya Iyer', grade: 3, section: 'C' },
-  { id: '15', name: 'Aditya Choudhary', grade: 3, section: 'D' },
+  { id: '12', name: 'Kavya Singh', grade: 'Grade III', section: 'A' },
+  { id: '13', name: 'Devansh Gupta', grade: 'Grade III', section: 'B' },
+  { id: '14', name: 'Priya Iyer', grade: 'Grade III', section: 'C' },
+  { id: '15', name: 'Aditya Choudhary', grade: 'Grade III', section: 'D' },
 
-  { id: '16', name: 'Saanvi Mishra', grade: 4, section: 'A' },
-  { id: '17', name: 'Kabir Menon', grade: 4, section: 'B' },
-  { id: '18', name: 'Reyansh Desai', grade: 4, section: 'C' },
+  { id: '16', name: 'Saanvi Mishra', grade: 'Grade IV', section: 'A' },
+  { id: '17', name: 'Kabir Menon', grade: 'Grade IV', section: 'B' },
+  { id: '18', name: 'Reyansh Desai', grade: 'Grade IV', section: 'C' },
 ];
 
 export const MOCK_TERM_DETAILS = [
   {
-    term: 'Term 1',
-    curriculum: 'Swimming',
-    idSkillList: [
+    term: 1,
+    curriculumList: [
       {
+        curriculum: 'Swimming',
         id: '1',
         skillList: [
-          { skill: 'Bubbling', rating: 'NT' },
-          { skill: 'Backstroke', rating: 'B' },
+          { skill: 'Water Confidence', rating: 'Good' },
+          { skill: 'Backstroke', rating: 'NT' },
+        ],
+      },
+      {
+        curriculum: 'Swimming',
+        id: '7',
+        skillList: [
+          { skill: 'Water Confidence', rating: 'Good' },
+          { skill: 'Backstroke', rating: 'NT' },
         ],
       },
       {

@@ -1,6 +1,12 @@
 export const TERM_LIST = ['Term 1', 'Term 2'];
 
-export const RATING_LIST = ['A+', 'A', 'B', 'C', 'D', 'NT', 'NA'];
+export const RATING_LIST = [
+  'Excellent',
+  'Good',
+  'Developing',
+  'Needs Improvement',
+  'NT',
+];
 
 export const STRENGTH = 'Strength';
 export const AREA_OF_IMPROVEMENT = 'Area of Improvements';
@@ -11,61 +17,63 @@ export const REPORT_CARD_SETUP_LIST = [
     skills: [
       {
         id: 1,
-        skill: 'Bubbling',
-        description:
-          'To assess the technique of blowing out air while your face is submerged in the water.',
+        skill: 'Water Confidence',
+        skillType: 'Basic Skills',
+        description: '',
       },
       {
         id: 2,
-        skill: 'Kicking',
-        description:
-          'To evaluate the fundamental skill of kicking that plays a crucial role in propulsion, balance and overall stroke efficiency.',
+        skill: 'Breathing',
+        skillType: 'Basic Skills',
+        description: '',
       },
       {
         id: 3,
-        skill: 'Entries And Exit',
-        description:
-          'To assess the safe and efficient manner of entries and exits from the pool.',
+        skill: 'Kickboard Kicking',
+        skillType: 'Basic Skills',
+        description: '',
       },
       {
         id: 4,
-        skill: 'Streamline',
-        description: 'To test the technique of the front crawl stroke.',
+        skill: 'Gliding',
+        skillType: 'Intermediate Skills',
+        description: '',
       },
       {
         id: 5,
-        skill: 'Freestyle',
-        description: 'To assess the technique of the front crawl stroke.',
+        skill: 'Freestyle Kick',
+        skillType: 'Intermediate Skills',
+        description: '',
       },
       {
         id: 6,
-        skill: 'Backstroke',
-        description:
-          'Testing the efficiency of swimming on your back with a flutter kick and alternating arm pull.',
+        skill: '10m Freestyle',
+        skillType: 'Intermediate Skills',
+        description: '',
       },
       {
         id: 7,
-        skill: 'Breaststroke',
-        description:
-          'Test the proficiency in implementing the technique of the breast stroke;',
+        skill: 'Freestyle',
+        skillType: 'Advanced Skills',
+        description: '',
       },
       {
         id: 8,
-        skill: 'Butterflystroke',
-        description:
-          'Assess the fundamental skills required for the butterfly stroke.',
+        skill: 'Backstroke',
+        skillType: 'Advanced Skills',
+        description: '',
       },
       {
         id: 9,
-        skill: 'Ownership',
-        description:
-          'Evaluating the ownership to punctuality, getting your complete swim kit, coming to the pool on time & following the instructions conveyed by the coaches.',
+        skill: 'Breaststroke',
+        skillType: 'Advanced Skills',
+        description: '',
       },
       {
         id: 10,
-        skill: 'Excellence',
-        description:
-          'Evaluate the overall performance of the swimmer and teh quality of effor and skill.',
+        skill: 'Butterfly',
+        skillType: 'Advanced Skills',
+        description: '',
       },
     ],
   },

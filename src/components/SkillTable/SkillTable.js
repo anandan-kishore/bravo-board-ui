@@ -2,13 +2,18 @@ import React from 'react';
 import classes from './SkillTable.module.css';
 import { useEffect } from 'react';
 
-const SkillTable = ({ skillList, ratingList, selectedRatingList }) => {
+const SkillTable = ({
+  skillList,
+  ratingList,
+  selectedRatingList,
+  onRatingChange,
+}) => {
   useEffect(() => {}, [selectedRatingList]);
 
   const getSelectedRating = (skill) => {
     if (selectedRatingList != null) {
       const selectedRating = selectedRatingList.find(
-        (selectedRating) => selectedRating.skill === skill
+        (selectedRating) => selectedRating.skill === skill,
       );
       return selectedRating != null ? selectedRating.rating : '';
     } else {
@@ -22,13 +27,20 @@ const SkillTable = ({ skillList, ratingList, selectedRatingList }) => {
     </option>
   ));
 
-  const handleChange = (index, event) => {};
+  const handleChange = (index, event, skillName) => {
+    // const newList = [...selectedRatingList];
+    // newList[index] = {
+    //   ...newList[index],
+    //   rating: event.target.value,
+    // };
+    onRatingChange(skillName, event.target.value, skillList);
+  };
   const skillListRows = skillList.map((skill, index) => (
     <React.Fragment key={index}>
       <label htmlFor="">{skill.skill}</label>
       <select
         value={getSelectedRating(skill.skill)}
-        onChange={(e) => handleChange(index, e)}
+        onChange={(e) => handleChange(index, e, skill.skill)}
         name="rating"
         id="rating"
       >

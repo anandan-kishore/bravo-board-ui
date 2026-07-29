@@ -1,7 +1,7 @@
 .inputGrid {
   display: grid;
   /* grid-template-columns: repeat(3, 150px);  */
-  grid-template-columns: 280px 50px;
+  grid-template-columns: 260px 100px;
   gap: 2px;
   border: 2px solid #333; /* 👈 box around all items */
   padding: 10px; /* space between border and items */

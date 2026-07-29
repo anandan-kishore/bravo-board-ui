@@ -7,6 +7,7 @@ export const BravoContextProvider = ({ children }) => {
   });
 
   const updateUser = (user) => {
+    console.log('Update user called:' + JSON.stringify(user));
     setUser(user);
   };
 

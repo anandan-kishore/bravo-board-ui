@@ -9,7 +9,8 @@ const SearchBox = ({
   initialValue,
   filteredStudentList,
 }) => {
-  //   console.log('nameList', JSON.stringify(nameList));
+  //console.log('nameList', JSON.stringify(nameList));
+  //console.log('filteredStudentList', JSON.stringify(filteredStudentList));
   //   const nameListOptions = nameList.map((name) => <li key={name}>{name}</li>);
 
   const [enteredValue, setEnteredValue] = useState(initialValue);
@@ -35,7 +36,7 @@ const SearchBox = ({
 
   if (enteredValue != null && filteredStudentList != null) {
     filteredStudentListByName = filteredStudentList.filter((student) =>
-      student.name.toLowerCase().startsWith(enteredValue.toLowerCase())
+      student.name.toLowerCase().startsWith(enteredValue.toLowerCase()),
     );
 
     if (
@@ -53,13 +54,13 @@ const SearchBox = ({
 
     const selectedStudentList = filteredStudentList.filter(
       (student) =>
-        student.name.toLowerCase() === event.target.value.toLowerCase()
+        student.name.toLowerCase() === event.target.value.toLowerCase(),
     );
 
     if (selectedStudentList != null && selectedStudentList.length > 0) {
       onSearchBoxSelectedHandler(
         selectedStudentList[0].name,
-        selectedStudentList[0]
+        selectedStudentList[0],
       );
     }
     setEnteredValue(event.target.value);
@@ -68,7 +69,7 @@ const SearchBox = ({
   const onOptionSelectHandler = (name, id) => {
     setEnteredValue(name);
     const selectedStudentList = filteredStudentList.filter(
-      (student) => student.id === id
+      (student) => student.id === id,
     );
     const selectedStudent =
       selectedStudentList != null && selectedStudentList.length > 0

@@ -28,8 +28,56 @@ export const MOCK_STUDENTS = [
           strength: 'Good speed',
           areaOfImprovement: 'To improve technique',
           skillList: [
-            { skill: 'Water Confidence', rating: 'Good' },
-            { skill: 'Backstroke', rating: 'NT' },
+            {
+              skill: 'Water Confidence',
+              skillType: 'Basic Skills',
+              rating: 'Good',
+            },
+            {
+              skill: 'Breathing',
+              skillType: 'Basic Skills',
+              rating: 'Developing',
+            },
+            {
+              skill: 'Kickboard Kicking',
+              skillType: 'Basic Skills',
+              rating: 'NT',
+            },
+            {
+              skill: 'Gliding',
+              skillType: 'Intermediate Skills',
+              rating: 'NT',
+            },
+            {
+              skill: 'Freestyle Kick',
+              skillType: 'Intermediate Skills',
+              rating: 'NT',
+            },
+            {
+              skill: '10m Freestyle',
+              skillType: 'Intermediate Skills',
+              rating: 'NT',
+            },
+            {
+              skill: 'Freestyle',
+              skillType: 'Advanced Skills',
+              rating: 'NT',
+            },
+            {
+              skill: 'Backstroke',
+              skillType: 'Advanced Skills',
+              rating: 'NT',
+            },
+            {
+              skill: 'Breaststroke',
+              skillType: 'Advanced Skills',
+              rating: 'NT',
+            },
+            {
+              skill: 'Butterfly',
+              skillType: 'Advanced Skills',
+              rating: 'NT',
+            },
           ],
         },
       ],

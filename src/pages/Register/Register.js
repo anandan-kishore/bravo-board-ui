@@ -7,11 +7,31 @@ import {
   hasMinLength,
   isEqualToOtherValue,
 } from '../../utilities/validation';
+import { signUp } from 'aws-amplify/auth';
 
 const CURRICULUM_LIST = ['Swimming', 'Dance', 'Tennis', 'Art'];
 
 const Register = () => {
   let inputCSS = classes.control;
+
+  const handleSignUp = async (email, password, curriculum) => {
+    try {
+      const result = await signUp({
+        username: email,
+        password: password,
+        options: {
+          userAttributes: {
+            email: email,
+            'custom:curriculum': curriculum,
+          },
+        },
+      });
+
+      console.log('Registered successfully');
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   const [formState, formAction] = useActionState(registerAction, {
     errors: null,
@@ -20,6 +40,11 @@ const Register = () => {
     const email = formData.get('email');
     const newPassword = formData.get('newPassword');
     const confirmPassword = formData.get('confirmPassword');
+    const curriculum = formData.get('curriculum');
+
+    // console.log('email:', email);
+    // console.log('newPassword:', newPassword);
+    // console.log('curriculum:', curriculum);
 
     let registrationResult = {};
 
@@ -28,7 +53,7 @@ const Register = () => {
       errors.push('Invalid email address.');
     }
 
-    if (!isNotEmpty(newPassword) || !hasMinLength(newPassword, 6)) {
+    if (!isNotEmpty(newPassword) || !hasMinLength(newPassword, 8)) {
       errors.push('You must provide a password with atleast six characters.');
     }
 
@@ -44,6 +69,8 @@ const Register = () => {
         enteredValues: { email, newPassword, confirmPassword },
       };
     }
+
+    handleSignUp(email, newPassword, curriculum);
 
     console.log('Registration failed is false');
     //http connect

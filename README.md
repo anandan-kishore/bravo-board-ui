@@ -18,7 +18,7 @@
 
 ### Sample Report
 
-![Logout](docs/samplereport.png)
+![Logout](docs/samplereport.PNG)
 
 
 

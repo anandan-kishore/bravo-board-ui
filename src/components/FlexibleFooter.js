@@ -39,9 +39,9 @@ const FlexibleFooter = () => {
               <li>
                 <a
                   className="dribbble"
-                  href="https://www.linkedin.com/in/kishore-kumar-6577156b"
+                  href="https://github.com/anandan-kishore/"
                 >
-                  <i className="fa fa-dribbble"></i>
+                  <i className="fa fa-github"></i>
                 </a>
               </li>
               <li>

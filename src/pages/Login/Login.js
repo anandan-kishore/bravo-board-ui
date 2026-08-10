@@ -38,9 +38,7 @@ const Login = () => {
 
     console.log('isLoggedIn**:' + isLoggedIn);
     if (isLoggedIn) {
-      console.log('isLoggedIn is true');
       var loggedInUser = await getLoggedInUser();
-      console.log('loggedInUser:' + loggedInUser);
       login(loggedInUser);
       return true;
     } else {
@@ -53,8 +51,6 @@ const Login = () => {
     try {
       const loginFunction = async () => {
         try {
-          console.log('Before signin function called');
-
           var user = await signIn({
             username: email,
             password: password,
@@ -106,15 +102,13 @@ const Login = () => {
   }
 
   async function loginAction(previousFormState, formData) {
-    const email = formData.get('email');
+    const email = formData.get('email').trim();
     const newPassword = formData.get('newPassword');
     let errors = [];
 
     if (!isNotEmpty(email) || !isNotEmpty(newPassword)) {
       errors.push('Please provide email and password to login.');
     }
-
-    console.log('Login action to be called');
 
     var isLoggedInSuccessfully = await handleLogin(email, newPassword);
 

@@ -16,64 +16,44 @@ export const REPORT_CARD_SETUP_LIST = [
     curriculum: 'Swimming',
     skills: [
       {
-        id: 1,
-        skill: 'Water Confidence',
+        name: 'Water Confidence',
         skillType: 'Basic Skills',
-        description: '',
       },
       {
-        id: 2,
-        skill: 'Breathing',
+        name: 'Breathing',
         skillType: 'Basic Skills',
-        description: '',
       },
       {
-        id: 3,
-        skill: 'Kickboard Kicking',
+        name: 'Kickboard Kicking',
         skillType: 'Basic Skills',
-        description: '',
       },
       {
-        id: 4,
-        skill: 'Gliding',
+        name: 'Gliding',
         skillType: 'Intermediate Skills',
-        description: '',
       },
       {
-        id: 5,
-        skill: 'Freestyle Kick',
+        name: 'Freestyle Kick',
         skillType: 'Intermediate Skills',
-        description: '',
       },
       {
-        id: 6,
-        skill: '10m Freestyle',
+        name: '10m Freestyle',
         skillType: 'Intermediate Skills',
-        description: '',
       },
       {
-        id: 7,
-        skill: 'Freestyle',
+        name: 'Freestyle',
         skillType: 'Advanced Skills',
-        description: '',
       },
       {
-        id: 8,
-        skill: 'Backstroke',
+        name: 'Backstroke',
         skillType: 'Advanced Skills',
-        description: '',
       },
       {
-        id: 9,
-        skill: 'Breaststroke',
+        name: 'Breaststroke',
         skillType: 'Advanced Skills',
-        description: '',
       },
       {
-        id: 10,
-        skill: 'Butterfly',
+        name: 'Butterfly',
         skillType: 'Advanced Skills',
-        description: '',
       },
     ],
   },
@@ -81,47 +61,26 @@ export const REPORT_CARD_SETUP_LIST = [
     curriculum: 'Dance',
     skills: [
       {
-        id: 11,
-        skill: 'Rhythm & Beats',
-        description:
-          'Assess the ability to follow and understand basic rhythm and follow simple beats.',
+        name: 'Rhythm & Beats',
       },
       {
-        id: 12,
-        skill: 'Body Movements & Coordination',
-        description:
-          'Evaluate the effectivementss of body movements, flexibility and overall coordination.',
+        name: 'Body Movements & Coordination',
       },
       {
-        id: 13,
-        skill: 'Body posture',
-        description:
-          'Assess the precision of body posture, footwork and coordination.',
+        name: 'Body posture',
       },
       {
-        id: 14,
-        skill: 'Memory and Retention',
-        description:
-          'Evaluates the ability to remember and recall the dance steps.',
+        name: 'Memory and Retention',
       },
       {
-        id: 15,
-        skill: 'Confidence',
-        description:
-          'Evaluate the confidence displayed during practice, performance and transition.',
+        name: 'Confidence',
       },
       {
-        id: 16,
-        skill: 'Expression & Engagement',
-        description:
-          'Evaluate the attitude, expression, participation and overall presentation.',
+        name: 'Expression & Engagement',
       },
 
       {
-        id: 17,
         skill: 'Innovation & Creativity',
-        description:
-          "Assess the student's ability to think creatively and experiment with new dance moves",
       },
     ],
   },
@@ -129,45 +88,25 @@ export const REPORT_CARD_SETUP_LIST = [
     curriculum: 'Art',
     skills: [
       {
-        id: 21,
-        skill: 'Following Directions',
-        description:
-          'Listens carefully and follows instructions to complete the artwork.',
+        name: 'Following Directions',
       },
       {
-        id: 22,
-        skill: 'Art Techniques',
-        description:
-          'Demonstrates proficiency in techniques like drawing, shading, colouring, brushwork, etc.',
+        name: 'Art Techniques',
       },
       {
-        id: 23,
-        skill: 'Effort & Precision',
-        description:
-          'Shows attention to detail, accuracy and craftsmanship in work.',
+        name: 'Effort & Precision',
       },
       {
-        id: 24,
-        skill: 'Creativity & Orginality',
-        description: 'Produces work that reflects original and unique ideas.',
+        name: 'Creativity & Orginality',
       },
       {
-        id: 25,
-        skill: 'Use of art materials',
-        description:
-          'Effectively uses appropriate tools and materials in art projects.',
+        name: 'Use of art materials',
       },
       {
-        id: 26,
-        skill: 'Ownership',
-        description:
-          'Takes responsibility for the quality and completion of their art projects.',
+        name: 'Ownership',
       },
       {
-        id: 27,
-        skill: 'Excellence',
-        description:
-          'Strives for the highest quality in their work, demonstrating a commitment to continuous improvement.',
+        name: 'Excellence',
       },
     ],
   },
@@ -175,29 +114,19 @@ export const REPORT_CARD_SETUP_LIST = [
     curriculum: 'Tennis',
     skills: [
       {
-        id: 31,
-        skill: 'Ball Tapping, Ball Balancing & Ball Catch',
-        description: '',
+        name: 'Ball Tapping, Ball Balancing & Ball Catch',
       },
       {
-        id: 32,
-        skill: 'Forehand & Backhand',
-        description: '',
+        name: 'Forehand & Backhand',
       },
       {
-        id: 33,
-        skill: 'Endurance & Fitness',
-        description: '',
+        name: 'Endurance & Fitness',
       },
       {
-        id: 34,
-        skill: 'Volley & Overhead',
-        description: '',
+        name: 'Volley & Overhead',
       },
       {
-        id: 35,
-        skill: 'Serve & Rally',
-        description: '',
+        name: 'Serve & Rally',
       },
     ],
   },

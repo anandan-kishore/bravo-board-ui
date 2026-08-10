@@ -11,29 +11,44 @@ const FlexibleFooter = () => {
           <div className="col-md-8 col-sm-6 col-xs-12">
             <p className="copyright-text">
               Copyright &copy; 2022 All Rights Reserved by
-              <a href="https://kishoretechblog.com/">&nbsp;Kishore</a>.
+              <a href="https://www.linkedin.com/in/kishore-kumar-6577156b">
+                &nbsp;Kishore
+              </a>
+              .
             </p>
           </div>
 
           <div className="col-md-4 col-sm-6 col-xs-12">
             <ul className="social-icons">
               <li>
-                <a className="facebook" href="https://kishoretechblog.com/">
+                <a
+                  className="facebook"
+                  href="https://www.linkedin.com/in/kishore-kumar-6577156b"
+                >
                   <i className="fa fa-facebook"></i>
                 </a>
               </li>
               <li>
-                <a className="twitter" href="https://kishoretechblog.com/">
+                <a
+                  className="twitter"
+                  href="https://www.linkedin.com/in/kishore-kumar-6577156b"
+                >
                   <i className="fa fa-twitter"></i>
                 </a>
               </li>
               <li>
-                <a className="dribbble" href="https://kishoretechblog.com/">
+                <a
+                  className="dribbble"
+                  href="https://www.linkedin.com/in/kishore-kumar-6577156b"
+                >
                   <i className="fa fa-dribbble"></i>
                 </a>
               </li>
               <li>
-                <a className="linkedin" href="https://kishoretechblog.com/">
+                <a
+                  className="linkedin"
+                  href="https://www.linkedin.com/in/kishore-kumar-6577156b"
+                >
                   <i className="fa fa-linkedin"></i>
                 </a>
               </li>

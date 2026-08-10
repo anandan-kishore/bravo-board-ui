@@ -11,12 +11,32 @@ const SkillTable = ({
   useEffect(() => {}, [selectedRatingList]);
 
   const getSelectedRating = (skill) => {
+    console.log('======Skill===========' + skill);
+
+    console.log('Skill', skill);
+
     if (selectedRatingList != null) {
+      console.log('selectedRatingList:' + JSON.stringify(selectedRatingList));
+      // console.log(
+      //   'test:' +
+      //     JSON.stringify(
+      //       selectedRatingList.find(
+      //         (selectedRating) => selectedRating.name === skill,
+      //       ),
+      //     ),
+      // );
+
       const selectedRating = selectedRatingList.find(
-        (selectedRating) => selectedRating.skill === skill,
+        (selectedRating) => selectedRating.name === skill,
       );
-      return selectedRating != null ? selectedRating.rating : '';
+
+      // const test = selectedRating != null ? selectedRating.grade : 'NT';
+
+      // console.log('test not null', test);
+
+      return selectedRating != null ? selectedRating.grade : 'NT';
     } else {
+      console.log('empty');
       return '';
     }
   };
@@ -37,10 +57,10 @@ const SkillTable = ({
   };
   const skillListRows = skillList.map((skill, index) => (
     <React.Fragment key={index}>
-      <label htmlFor="">{skill.skill}</label>
+      <label htmlFor="">{skill.name}</label>
       <select
-        value={getSelectedRating(skill.skill)}
-        onChange={(e) => handleChange(index, e, skill.skill)}
+        value={getSelectedRating(skill.name)}
+        onChange={(e) => handleChange(index, e, skill.name)}
         name="rating"
         id="rating"
       >

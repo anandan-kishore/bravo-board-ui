@@ -54,7 +54,7 @@ const Register = () => {
     }
 
     if (!isNotEmpty(newPassword) || !hasMinLength(newPassword, 8)) {
-      errors.push('You must provide a password with atleast six characters.');
+      errors.push('You must provide a password with atleast eight characters.');
     }
 
     if (!isEqualToOtherValue(newPassword, confirmPassword)) {

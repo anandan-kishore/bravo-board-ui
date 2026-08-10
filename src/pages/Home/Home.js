@@ -13,10 +13,13 @@ import {
 import SearchBox from '../../components/SearchBox/SearchBox';
 import SkillTable from '../../components/SkillTable/SkillTable';
 import { BravoContext } from '../../storage/BravoContext';
-import { getStudents } from '../../api/studentApi';
+import { getStudents, createStudent } from '../../api/studentApi';
+import { useNavigate } from 'react-router-dom';
 
 const Home = () => {
+  const navigate = useNavigate();
   const { user, updateUser } = useContext(BravoContext);
+
   let allStudents = null;
 
   const DEFAULT_GRADE_LIST = [
@@ -38,9 +41,8 @@ const Home = () => {
     const sectionList = getSectionListFromGrade(selectedGrade, loadedStudents);
 
     setSectionList(sectionList);
-    setNameList(getNameList(selectedGrade, sectionList[0], MOCK_STUDENTS));
     setFilteredStudentList(
-      getFilteredStudentList(selectedGrade, sectionList[0], MOCK_STUDENTS),
+      getFilteredStudentList(selectedGrade, sectionList[0], loadedStudents),
     );
     setSelectedSection(sectionList[0]);
     setEnteredName('');
@@ -59,11 +61,10 @@ const Home = () => {
 
   const onSearchBoxSelectedHandler = (enteredName, enteredStudent) => {
     setEnteredName(enteredName);
-
-    console.log('enteredSTudent:' + JSON.stringify(enteredStudent));
-
     setEnteredStudent(enteredStudent);
     setSelected(true);
+
+    console.log('EnteredStudent:' + JSON.stringify(enteredStudent));
   };
 
   const termList = TERM_LIST.map((term, index) => (
@@ -72,9 +73,12 @@ const Home = () => {
     </option>
   ));
 
-  const skillList = REPORT_CARD_SETUP_LIST.filter(
-    (setup) => setup.curriculum === user.curriculum,
-  )[0].skills;
+  const skillList =
+    user == null
+      ? []
+      : REPORT_CARD_SETUP_LIST.filter(
+          (setup) => setup.curriculum === user.curriculum,
+        )[0].skills;
 
   const getNameList = (grade, section, studentList) => {
     return studentList
@@ -85,6 +89,14 @@ const Home = () => {
   };
 
   const getFilteredStudentList = (grade, section, studentList) => {
+    if (studentList == null) return null;
+
+    // const test = studentList.filter(
+    //   (student) => student.grade === grade && student.section === section,
+    // );
+
+    // console.log('Filtered studentList: ' + JSON.stringify(test));
+
     return studentList.filter(
       (student) => student.grade === grade && student.section === section,
     );
@@ -95,38 +107,21 @@ const Home = () => {
     selectedSkillList,
   ) => {
     if (
-      selectedCurriculum?.skillList &&
-      selectedCurriculum.skillList.length > 0
+      selectedCurriculum?.parameterList &&
+      selectedCurriculum.parameterList.length > 0
     ) {
-      return selectedCurriculum.skillList;
+      return selectedCurriculum.parameterList;
     }
 
     return selectedSkillList.map((skill) => ({
       ...skill,
-      rating: 'NT',
+      grade: 'NT',
     }));
   };
 
-  const getSelectedCurriculumForStudent = (
-    term,
-    ratingList,
-    studentState,
-    curriculum,
-  ) => {
+  const getSelectedCurriculumForStudent = (term, studentState, curriculum) => {
     if (studentState != null) {
-      console.log(
-        'getSelectedCurriculumForStudent  term:: ' +
-          term +
-          '  curriculum: ' +
-          JSON.stringify(curriculum),
-      );
       const termRatings = term == 1 ? studentState.term1 : studentState.term2;
-
-      console.log('here check :::: term == 1 ::' + (term == 1));
-      console.log('studentState::' + JSON.stringify(studentState));
-      console.log(
-        '#######################termRatings:' + JSON.stringify(termRatings),
-      );
 
       if (termRatings?.curriculumList != null) {
         const selectedCurriculum = termRatings.curriculumList.filter(
@@ -143,8 +138,6 @@ const Home = () => {
   const onTermChangeHandler = (event) => {
     setEnteredStudent(null);
 
-    // console.log('event.target.value :::::' + event.target.value);
-
     setSelectedTerm(event.target.value);
   };
 
@@ -152,41 +145,26 @@ const Home = () => {
     setSelectedSection(event.target.value);
     setEnteredName('');
     setEnteredStudent(null);
-    setNameList(getNameList(selectedGrade, event.target.value, MOCK_STUDENTS));
     setFilteredStudentList(
-      getFilteredStudentList(selectedGrade, event.target.value, MOCK_STUDENTS),
+      getFilteredStudentList(selectedGrade, event.target.value, loadedStudents),
     );
   };
 
-  const uniqueGradeList = [...new Set(MOCK_STUDENTS.map((item) => item.grade))];
+  const handleSave = async () => {
+    console.log('EnteredStudent: ' + JSON.stringify(enteredStudent));
+    const saveStudentResponse = await createStudent(enteredStudent);
 
-  const initialSectionList = getSectionListFromGrade(
-    uniqueGradeList[0],
-    MOCK_STUDENTS,
-  );
+    console.log('saveStudentResponse:' + JSON.stringify(saveStudentResponse));
 
-  const initialNameList = getNameList(
-    uniqueGradeList[0],
-    initialSectionList[0],
-    MOCK_STUDENTS,
-  );
-
-  const handleSave = () => {
-    // if (selectedCurriculum == null) {
-    //   console.log('Selected curriculum is null');
-    // } else {
-    //   console.log(
-    //     'This is the selected curriculum :' +
-    //       JSON.stringify(selectedCurriculum),
-    //   );
-    // }
-    // Send to API
+    await loadStudents();
+    console.log('EnteredStudent: ' + JSON.stringify(enteredStudent));
   };
 
   async function loadStudents() {
+    console.log('load students================================');
     const students = await getStudents();
     allStudents = students.data;
-
+    // console.log('students loaded::::' + JSON.stringify(allStudents));
     setLoadedStudents(allStudents);
 
     const initialSectionList = getSectionListFromGrade(
@@ -197,11 +175,7 @@ const Home = () => {
     setSectionList(initialSectionList);
     setSelectedSection(initialSectionList[0]);
     setFilteredStudentList(
-      getFilteredStudentList(
-        selectedGrade,
-        initialSectionList[0],
-        MOCK_STUDENTS,
-      ),
+      getFilteredStudentList(selectedGrade, initialSectionList[0], allStudents),
     );
 
     setLoading(false);
@@ -215,135 +189,149 @@ const Home = () => {
   const [selectedSection, setSelectedSection] = useState(null);
   const [selectedTerm, setSelectedTerm] = useState(1);
   const [enteredName, setEnteredName] = useState('');
-  const [nameList, setNameList] = useState(initialNameList);
   const [enteredStudent, setEnteredStudent] = useState(null);
   const [loadedStudents, setLoadedStudents] = useState(null);
   const [filteredStudentList, setFilteredStudentList] = useState(
-    getFilteredStudentList(selectedGrade, selectedSection, MOCK_STUDENTS),
+    getFilteredStudentList(selectedGrade, selectedSection, loadedStudents),
   );
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState(false);
 
   const selectedCurriculumAndSkills = getSelectedCurriculumForStudent(
     selectedTerm,
-    MOCK_TERM_DETAILS,
     enteredStudent,
-    user.curriculum,
+    user?.curriculum,
   );
 
   useEffect(() => {
-    setLoading(true);
-    loadStudents();
-    console.log('All Students :' + JSON.stringify(allStudents));
+    if (user == null) {
+      navigate('/');
+    } else {
+      setLoading(true);
+      loadStudents();
+    }
   }, []);
-
-  useEffect(() => {
-    console.log('UseEffect::' + JSON.stringify(enteredStudent));
-    console.log(
-      'selectedCurriculumAndSkills::' +
-        JSON.stringify(selectedCurriculumAndSkills),
-    );
-  }, [selectedGrade, selectedSection, selectedTerm, enteredStudent]);
 
   const handleStrength = (event) => {
     const previousCurriculum = getSelectedCurriculumForStudent(
       selectedTerm,
-      MOCK_TERM_DETAILS,
       enteredStudent,
       user.curriculum,
     );
     const termKey = `term${selectedTerm}`;
+
     const updatedCurriculum = {
-      ...previousCurriculum,
+      ...(previousCurriculum ?? { curriculum: user.curriculum }),
       strength: event.target.value,
     };
 
-    setEnteredStudent((prev) => ({
-      ...prev,
-      [termKey]: {
-        ...prev[termKey],
-        curriculumList: prev[termKey].curriculumList.map((item) =>
-          item.curriculum === updatedCurriculum.curriculum
-            ? updatedCurriculum
-            : item,
-        ),
-      },
-    }));
+    setEnteredStudent((prev) => {
+      const currentCurriculum = { curriculum: user.curriculum };
+
+      const termKey = `term${selectedTerm}`;
+
+      const existingTerm = prev[termKey] ?? { term: selectedTerm };
+
+      const existingCurriculumList = existingTerm.curriculumList ?? [];
+
+      const curriculumExists = existingCurriculumList.some(
+        (item) => item.curriculum === user.curriculum,
+      );
+
+      const newCurriculumList = curriculumExists
+        ? existingCurriculumList.map((item) =>
+            item.curriculum === updatedCurriculum.curriculum
+              ? updatedCurriculum
+              : item,
+          )
+        : [...existingCurriculumList, updatedCurriculum];
+
+      return {
+        ...prev,
+        [termKey]: {
+          ...prev[termKey],
+          curriculumList: newCurriculumList,
+        },
+      };
+    });
   };
 
   const handleAreaOfImprovementChange = (event) => {
     const previousCurriculum = getSelectedCurriculumForStudent(
       selectedTerm,
-      MOCK_TERM_DETAILS,
       enteredStudent,
       user.curriculum,
     );
     const termKey = `term${selectedTerm}`;
+
     const updatedCurriculum = {
-      ...previousCurriculum,
+      ...(previousCurriculum ?? { curriculum: user.curriculum }),
       areaOfImprovement: event.target.value,
     };
 
-    setEnteredStudent((prev) => ({
-      ...prev,
-      [termKey]: {
-        ...prev[termKey],
-        curriculumList: prev[termKey].curriculumList.map((item) =>
-          item.curriculum === updatedCurriculum.curriculum
-            ? updatedCurriculum
-            : item,
-        ),
-      },
-    }));
+    setEnteredStudent((prev) => {
+      const currentCurriculum = { curriculum: user.curriculum };
+
+      const termKey = `term${selectedTerm}`;
+
+      const existingTerm = prev[termKey] ?? { term: selectedTerm };
+
+      const existingCurriculumList = existingTerm.curriculumList ?? [];
+
+      const curriculumExists = existingCurriculumList.some(
+        (item) => item.curriculum === user.curriculum,
+      );
+
+      const newCurriculumList = curriculumExists
+        ? existingCurriculumList.map((item) =>
+            item.curriculum === updatedCurriculum.curriculum
+              ? updatedCurriculum
+              : item,
+          )
+        : [...existingCurriculumList, updatedCurriculum];
+
+      return {
+        ...prev,
+        [termKey]: {
+          ...prev[termKey],
+          curriculumList: newCurriculumList,
+        },
+      };
+    });
   };
 
   const handleRatingChange = (skillName, rating, skillList) => {
-    console.log('skillName: ' + skillName + 'Rating ' + rating);
-
     const defaultSkillList = skillList.map((skill) => ({
       ...skill,
-      rating: 'NT',
+      grade: 'NT',
     }));
 
+    console.log('rating:::' + JSON.stringify(rating));
     setEnteredStudent((previousStudent) => {
       let found = false;
 
       const previousCurriculum = getSelectedCurriculumForStudent(
         selectedTerm,
-        MOCK_TERM_DETAILS,
         previousStudent,
         user.curriculum,
       );
 
-      console.log('previousCurriculum : ' + JSON.stringify(previousCurriculum));
-      console.log('selectedTerm : ' + selectedTerm);
-
       const updatedSkillList = (
-        previousCurriculum?.skillList ?? defaultSkillList
+        previousCurriculum?.parameterList ?? defaultSkillList
       ).map((item) => {
-        if (item.skill === skillName) {
+        if (item.name === skillName) {
           found = true;
-          return { ...item, rating };
+          return { ...item, grade: rating };
         }
         return item;
       });
 
-      console.log('previourCurriculum :' + previousCurriculum);
-      console.log('previousStudent:' + JSON.stringify(previousStudent));
-
       const updatedCurriculum = {
         ...(previousCurriculum ?? { curriculum: user.curriculum }),
-        skillList: found
+        parameterList: found
           ? updatedSkillList
-          : [...updatedSkillList, { skill: skillName, rating }],
+          : [...updatedSkillList, { name: skillName, grade: rating }],
       };
-
-      console.log(
-        'found::' +
-          found +
-          ' updatedSkillList::' +
-          JSON.stringify(updatedSkillList),
-      );
 
       const termKey = `term${selectedTerm}`;
 
@@ -362,16 +350,6 @@ const Home = () => {
               : item,
           )
         : [...existingCurriculumList, updatedCurriculum];
-
-      const test = {
-        ...previousStudent,
-        [termKey]: {
-          ...existingTerm,
-          curriculumList: newCurriculumList,
-        },
-      };
-
-      console.log('test is printed here' + JSON.stringify(test));
 
       return {
         ...previousStudent,
@@ -434,7 +412,6 @@ const Home = () => {
               </select>
               <SearchBox
                 placeHolder="Search by Name"
-                nameList={nameList}
                 onSearchBoxSelectedHandler={onSearchBoxSelectedHandler}
                 initialValue={enteredStudent?.name ?? ''}
                 filteredStudentList={filteredStudentList}
@@ -452,42 +429,62 @@ const Home = () => {
               </select>
             </div>
 
-            <div className={classes.control}>
-              <SkillTable
-                skillList={skillList}
-                ratingList={RATING_LIST}
-                selectedRatingList={getRatingsByGradeAndSection(
-                  selectedCurriculumAndSkills,
-                  skillList,
-                )}
-                onRatingChange={handleRatingChange}
-              />
+            {/* <!-- added --> */}
+            <div className={classes.contentContainer}>
+              {enteredStudent == null && (
+                <div className={classes.searchOverlay}>
+                  <div className={classes.overlayText}>
+                    Please enter a student name to continue.
+                  </div>
+                </div>
+              )}
+
+              <div
+                className={`${classes.content} ${
+                  enteredStudent == null ? classes.blurred : ''
+                }`}
+              >
+                {/* <!-- added --> */}
+                <div className={classes.control}>
+                  <SkillTable
+                    skillList={skillList}
+                    ratingList={RATING_LIST}
+                    selectedRatingList={getRatingsByGradeAndSection(
+                      selectedCurriculumAndSkills,
+                      skillList,
+                    )}
+                    onRatingChange={handleRatingChange}
+                  />
+                </div>
+                <div className={classes.control}>
+                  <input
+                    className={classes.textInput}
+                    type="text"
+                    id="strength"
+                    name="strength"
+                    value={selectedCurriculumAndSkills?.strength ?? ''}
+                    placeholder={STRENGTH}
+                    onChange={handleStrength}
+                  />
+                </div>
+                <div className={classes.control}>
+                  <input
+                    className={classes.textInput}
+                    type="text"
+                    id="improvement"
+                    name="improvement"
+                    value={selectedCurriculumAndSkills?.areaOfImprovement ?? ''}
+                    placeholder={AREA_OF_IMPROVEMENT}
+                    onChange={handleAreaOfImprovementChange}
+                  />
+                </div>
+                <div className={classes.actions}>
+                  <button onClick={handleSave}>Save</button>
+                </div>
+                {/* <!-- added --> */}
+              </div>
             </div>
-            <div className={classes.control}>
-              <input
-                className={classes.textInput}
-                type="text"
-                id="strength"
-                name="strength"
-                value={selectedCurriculumAndSkills?.strength ?? ''}
-                placeholder={STRENGTH}
-                onChange={handleStrength}
-              />
-            </div>
-            <div className={classes.control}>
-              <input
-                className={classes.textInput}
-                type="text"
-                id="improvement"
-                name="improvement"
-                value={selectedCurriculumAndSkills?.areaOfImprovement ?? ''}
-                placeholder={AREA_OF_IMPROVEMENT}
-                onChange={handleAreaOfImprovementChange}
-              />
-            </div>
-            <div className={classes.actions}>
-              <button onClick={handleSave}>Save</button>
-            </div>
+            {/* <!-- added --> */}
           </section>
         </div>
       </div>

@@ -4,15 +4,11 @@ import { useState, useEffect, useRef } from 'react';
 
 const SearchBox = ({
   placeHolder,
-  nameList,
+  // nameList,
   onSearchBoxSelectedHandler,
   initialValue,
   filteredStudentList,
 }) => {
-  //console.log('nameList', JSON.stringify(nameList));
-  //console.log('filteredStudentList', JSON.stringify(filteredStudentList));
-  //   const nameListOptions = nameList.map((name) => <li key={name}>{name}</li>);
-
   const [enteredValue, setEnteredValue] = useState(initialValue);
   const [isVisible, setVisible] = useState(false);
   const ulRef = useRef(null);

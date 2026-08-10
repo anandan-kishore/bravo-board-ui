@@ -1,3 +1,27 @@
+## Application Screens
+
+### Login
+
+![Login](docs/login.PNG)
+
+### Registration
+
+![Logout](docs/registration.PNG)
+
+### Home
+
+![Logout](docs/home.PNG)
+
+### Logout
+
+![Logout](docs/logout.PNG)
+
+### Sample Report
+
+![Logout](docs/samplereport.png)
+
+
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
